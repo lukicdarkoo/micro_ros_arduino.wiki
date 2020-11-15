@@ -3,7 +3,7 @@
 export LIB_DIST=$HOME/Arduino/libraries/micro_ros_arduino
 git clone -b feature-arduino-due https://github.com/lukicdarkoo/micro_ros_arduino.git $LIB_DIST
 docker build ${LIB_DIST}/extras/library_generation/ --file $LIB_DIST/extras/library_generation/Dockerfile --tag micro_ros_arduino_builder
-docker run -it --rm -v $LIB_DIST:/arduino_project micro_ros_arduino_builder -pcortex-m3
+docker run -it --rm -v $LIB_DIST:/arduino_project micro_ros_arduino_builder -pcortex_m3
 ```
 
 **Prepare Arduino**
