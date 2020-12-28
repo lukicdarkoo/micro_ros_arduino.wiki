@@ -1,9 +1,8 @@
 **Compile uROS library**
 ```bash
-export LIB_DIST=$HOME/Arduino/libraries/micro_ros_arduino
-git clone -b feature-arduino-due https://github.com/lukicdarkoo/micro_ros_arduino.git $LIB_DIST
-docker build ${LIB_DIST}/extras/library_generation/ --file $LIB_DIST/extras/library_generation/Dockerfile --tag micro_ros_arduino_builder
-docker run -it --rm -v $LIB_DIST:/arduino_project micro_ros_arduino_builder -pcortex_m0
+git clone -b feature-arduino-due https://github.com/lukicdarkoo/micro_ros_arduino.git $HOME/Arduino/libraries/micro_ros_arduino
+docker build extras/library_generation/ --file extras/library_generation/Dockerfile --tag micro_ros_arduino_builder
+docker run -it --rm -v $(pwd):/arduino_project micro_ros_arduino_builder -pcortex_m0
 ```
 
 **Prepare Arduino**
